@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Registre et matrice des risques de l'exportation de vélos de Montréal à Lyon."
+  />
+  <title>Gestion des risques — Export Montréal - Lyon</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #60707f;
+      --line: #d9e1e8;
+      --panel: #ffffff;
+      --paper: #f4f7fa;
+      --blue: #2167d9;
+      --green: #18845f;
+      --teal: #0b7285;
+      --red: #c83e38;
+      --amber: #a96b00;
+      --orange: #d2691e;
+      --shadow: 0 18px 50px rgba(20, 32, 43, 0.12);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(244, 247, 250, 0.96), rgba(236, 242, 247, 0.98)),
+        radial-gradient(circle at 12% 5%, rgba(24, 132, 95, 0.09), transparent 27%),
+        radial-gradient(circle at 88% 0%, rgba(33, 103, 217, 0.08), transparent 25%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(11, 114, 133, 0.22);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 30px rgba(23, 33, 43, 0.06);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(1460px, calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--green));
+      border-radius: 8px;
+      box-shadow: 0 8px 22px rgba(11, 114, 133, 0.24);
+    }
+
+    .brand-mark svg,
+    .back-link svg,
+    .button svg,
+    .icon-button svg,
+    .empty-state svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      padding: 9px 11px;
+      color: #40515f;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 750;
+      text-decoration: none;
+      background: #fff;
+    }
+
+    .back-link:hover {
+      color: var(--teal);
+      border-color: rgba(11, 114, 133, 0.38);
+    }
+
+    .page {
+      width: min(1460px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 30px 0 46px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 850;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .intro h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 14px;
+      color: #fff;
+      cursor: pointer;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      font-weight: 780;
+      font-size: 0.84rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(23, 33, 43, 0.16);
+    }
+
+    .button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .button.secondary {
+      color: #344653;
+      background: #fff;
+      border-color: #cbd6df;
+    }
+
+    .button.danger {
+      color: #a92f2b;
+      background: #fff;
+      border-color: rgba(200, 62, 56, 0.35);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      min-width: 0;
+      padding: 16px 17px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 9px 28px rgba(23, 33, 43, 0.05);
+    }
+
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .summary-card small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+
+    .summary-card.accent {
+      color: #fff;
+      background: #17212b;
+      border-color: #17212b;
+    }
+
+    .summary-card.accent span,
+    .summary-card.accent small {
+      color: #b8c5cf;
+    }
+
+    .workspace {
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .view-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: #eef3f7;
+      border-radius: 9px;
+    }
+
+    .view-tab {
+      min-width: 140px;
+      min-height: 38px;
+      padding: 7px 12px;
+      color: #536473;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .view-tab.active {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(23, 33, 43, 0.1);
+    }
+
+    .save-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #536473;
+      font-size: 0.76rem;
+      font-weight: 720;
+    }
+
+    .save-state::before {
+      width: 8px;
+      height: 8px;
+      content: "";
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(24, 132, 95, 0.1);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(150px, 0.65fr)) auto;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      color: #50616f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbd6df;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .field input,
+    .field select {
+      height: 40px;
+      padding: 0 11px;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      padding: 10px 11px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(11, 114, 133, 0.11);
+    }
+
+    .field.search {
+      position: relative;
+    }
+
+    .field.search input {
+      padding-left: 36px;
+    }
+
+    .field.search svg {
+      position: absolute;
+      bottom: 11px;
+      left: 12px;
+      width: 17px;
+      height: 17px;
+      color: #70808e;
+      pointer-events: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .reset-filter {
+      align-self: end;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      color: #5e6f7d;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #cbd6df;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .table-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      color: var(--muted);
+      border-bottom: 1px solid #edf1f4;
+      font-size: 0.78rem;
+    }
+
+    .text-button {
+      padding: 4px;
+      color: #647683;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      font-size: 0.75rem;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1110px;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th,
+    td {
+      padding: 12px 11px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #edf1f4;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      color: var(--muted);
+      background: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 850;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: #f9fbfc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .risk-title {
+      min-width: 210px;
+    }
+
+    .risk-title strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .risk-title small,
+    .mitigation {
+      display: -webkit-box;
+      margin-top: 4px;
+      overflow: hidden;
+      color: var(--muted);
+      line-height: 1.4;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .mitigation {
+      min-width: 220px;
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .category-pill {
+      color: #315267;
+      background: #eef4f7;
+      border-color: #d8e3e9;
+    }
+
+    .status-open {
+      color: #8e2e2a;
+      background: #fff0ef;
+      border-color: rgba(200, 62, 56, 0.2);
+    }
+
+    .status-progress {
+      color: #755005;
+      background: #fff7e6;
+      border-color: rgba(169, 107, 0, 0.2);
+    }
+
+    .status-controlled {
+      color: #0d684a;
+      background: #eaf8f2;
+      border-color: rgba(24, 132, 95, 0.2);
+    }
+
+    .status-accepted {
+      color: #385f86;
+      background: #edf5fc;
+      border-color: rgba(33, 103, 217, 0.18);
+    }
+
+    .score-badge {
+      display: inline-grid;
+      width: 34px;
+      height: 28px;
+      place-items: center;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .level-low {
+      color: #0e6348;
+      background: #dff4e9;
+      border-color: rgba(24, 132, 95, 0.22);
+    }
+
+    .level-moderate {
+      color: #785000;
+      background: #fff0bd;
+      border-color: rgba(169, 107, 0, 0.22);
+    }
+
+    .level-high {
+      color: #873d0e;
+      background: #ffe0c7;
+      border-color: rgba(210, 105, 30, 0.23);
+    }
+
+    .level-critical {
+      color: #922b27;
+      background: #ffd5d2;
+      border-color: rgba(200, 62, 56, 0.24);
+    }
+
+    .score-detail {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.67rem;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 5px;
+      min-width: 78px;
+    }
+
+    .icon-button {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #50616f;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #d7e0e8;
+      border-radius: 7px;
+    }
+
+    .icon-button:hover {
+      color: var(--teal);
+      border-color: rgba(11, 114, 133, 0.35);
+      background: #f5fbfc;
+    }
+
+    .icon-button.delete:hover {
+      color: var(--red);
+      border-color: rgba(200, 62, 56, 0.35);
+      background: #fff7f6;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 55px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state.show {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .empty-state svg {
+      width: 34px;
+      height: 34px;
+      color: #8a9aa7;
+    }
+
+    .empty-state strong {
+      color: #40515f;
+    }
+
+    .matrix-panel {
+      padding: 18px;
+    }
+
+    .matrix-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .matrix-toolbar h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .matrix-toolbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .score-toggle {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: #eef3f7;
+      border-radius: 9px;
+    }
+
+    .score-toggle button {
+      min-width: 112px;
+      min-height: 36px;
+      color: #5a6b78;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .score-toggle button.active {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(23, 33, 43, 0.1);
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 28px 46px minmax(790px, 1fr);
+      grid-template-rows: auto 26px;
+      gap: 8px;
+      min-width: 890px;
+    }
+
+    .axis-title-y {
+      display: grid;
+      grid-row: 1;
+      grid-column: 1;
+      place-items: center;
+      color: #536473;
+      font-size: 0.69rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .impact-labels {
+      display: grid;
+      grid-row: 1;
+      grid-column: 2;
+      grid-template-rows: repeat(5, minmax(112px, 1fr));
+      gap: 5px;
+    }
+
+    .impact-labels span,
+    .probability-labels span {
+      display: grid;
+      place-items: center;
+      color: #657582;
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-row: 1;
+      grid-column: 3;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      grid-template-rows: repeat(5, minmax(112px, auto));
+      gap: 5px;
+    }
+
+    .matrix-cell {
+      position: relative;
+      min-height: 112px;
+      padding: 29px 7px 7px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+    }
+
+    .matrix-cell::before {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      color: rgba(23, 33, 43, 0.55);
+      content: attr(data-score);
+      font-size: 0.66rem;
+      font-weight: 900;
+    }
+
+    .matrix-risk {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      padding: 6px 7px;
+      overflow: hidden;
+      color: #24333f;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(23, 33, 43, 0.12);
+      border-radius: 6px;
+      box-shadow: 0 3px 9px rgba(23, 33, 43, 0.08);
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .matrix-risk:hover {
+      background: #fff;
+      box-shadow: 0 5px 13px rgba(23, 33, 43, 0.13);
+    }
+
+    .probability-labels {
+      display: grid;
+      grid-row: 2;
+      grid-column: 3;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .axis-title-x {
+      grid-row: 3;
+      grid-column: 3;
+      color: #536473;
+      font-size: 0.69rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 17px;
+      padding-top: 14px;
+      color: #526370;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+    }
+
+    dialog {
+      width: min(760px, calc(100% - 28px));
+      max-height: min(880px, calc(100vh - 34px));
+      padding: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 30px 85px rgba(14, 25, 35, 0.3);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 27, 38, 0.54);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .dialog-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .close-dialog {
+      width: 34px;
+      height: 34px;
+      color: #596b78;
+      cursor: pointer;
+      background: #f3f6f8;
+      border: 0;
+      border-radius: 7px;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .dialog-body {
+      max-height: calc(100vh - 190px);
+      padding: 18px 20px 2px;
+      overflow-y: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .score-section {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.8fr;
+      gap: 10px;
+      padding: 13px;
+      background: #f7f9fb;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .score-section h4 {
+      grid-column: 1 / -1;
+      margin: 0 0 2px;
+      font-size: 0.8rem;
+    }
+
+    .score-preview {
+      display: grid;
+      align-content: end;
+      gap: 6px;
+    }
+
+    .score-preview label {
+      color: #50616f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .score-preview strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 40px;
+      padding: 0 11px;
+      background: #fff;
+      border: 1px solid #cbd6df;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      padding: 15px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--line);
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      padding: 11px 14px;
+      color: #fff;
+      pointer-events: none;
+      background: #17212b;
+      border-radius: 8px;
+      box-shadow: 0 14px 35px rgba(23, 33, 43, 0.25);
+      font-size: 0.8rem;
+      font-weight: 760;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field.search {
+        grid-column: 1 / -1;
+      }
+
+      .reset-filter {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner,
+      .page {
+        width: min(100% - 24px, 1460px);
+      }
+
+      .topbar-inner {
+        min-height: 66px;
+      }
+
+      .brand p {
+        display: none;
+      }
+
+      .brand h1 {
+        font-size: 0.9rem;
+      }
+
+      .back-link span {
+        display: none;
+      }
+
+      .intro {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .intro .button {
+        align-self: flex-start;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .summary-card {
+        padding: 13px;
+      }
+
+      .summary-card strong {
+        font-size: 1.28rem;
+      }
+
+      .workspace-head,
+      .matrix-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .view-tabs,
+      .score-toggle {
+        width: 100%;
+      }
+
+      .view-tab {
+        min-width: 0;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .field.search {
+        grid-column: auto;
+      }
+
+      .form-grid,
+      .score-section {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .score-section,
+      .score-section h4 {
+        grid-column: auto;
+      }
+
+      .dialog-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3 4 6v5c0 5.2 3.3 8.6 8 10 4.7-1.4 8-4.8 8-10V6l-8-3Z" />
+            <path d="M12 8v5M12 16h.01" />
+          </svg>
+        </div>
+        <div>
+          <h1>Gestion des risques</h1>
+          <p>Export Montréal - Lyon · Lot FCL de vélos</p>
+        </div>
+      </div>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        <span>Retour au comparateur</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div>
+        <span class="eyebrow">5.2 · Risques principaux et contrôles</span>
+        <h2>Piloter les risques de l’exportation</h2>
+        <p>
+          Le risque brut représente l’exposition avant les mesures d’atténuation. Le risque net correspond
+          au niveau résiduel après leur mise en place. Les scores sont calculés selon la formule
+          probabilité × impact.
+        </p>
+      </div>
+      <button class="button primary" id="addRiskButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Ajouter un risque
+      </button>
+    </section>
+
+    <section class="summary-grid" aria-label="Synthèse du registre">
+      <article class="summary-card accent">
+        <span>Risques suivis</span>
+        <strong id="summaryTotal">0</strong>
+        <small>dans le registre actif</small>
+      </article>
+      <article class="summary-card">
+        <span>Critiques · brut</span>
+        <strong id="summaryCritical">0</strong>
+        <small>scores de 17 à 25</small>
+      </article>
+      <article class="summary-card">
+        <span>À traiter</span>
+        <strong id="summaryOpen">0</strong>
+        <small>actions non démarrées</small>
+      </article>
+      <article class="summary-card">
+        <span>Réduction moyenne</span>
+        <strong id="summaryReduction">0 %</strong>
+        <small>du score brut au score net</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div class="view-tabs" role="tablist" aria-label="Vue des risques">
+          <button class="view-tab active" id="registerTab" type="button" role="tab" aria-selected="true" aria-controls="registerView" data-view="register">
+            Registre éditable
+          </button>
+          <button class="view-tab" id="matrixTab" type="button" role="tab" aria-selected="false" aria-controls="matrixView" data-view="matrix">
+            Matrice 5 × 5
+          </button>
+        </div>
+        <span class="save-state" id="saveState">Sauvegardé dans ce navigateur</span>
+      </div>
+
+      <div class="filters" aria-label="Filtres du registre">
+        <div class="field search">
+          <label for="searchFilter">Recherche</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <input id="searchFilter" type="search" placeholder="Risque, mesure ou responsable…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="statusFilter">Statut</label>
+          <select id="statusFilter">
+            <option value="">Tous les statuts</option>
+            <option>À traiter</option>
+            <option>En cours</option>
+            <option>Maîtrisé</option>
+            <option>Accepté</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Catégorie</label>
+          <select id="categoryFilter">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="levelFilter">Niveau net</label>
+          <select id="levelFilter">
+            <option value="">Tous les niveaux</option>
+            <option value="critical">Critique</option>
+            <option value="high">Élevé</option>
+            <option value="moderate">Modéré</option>
+            <option value="low">Faible</option>
+          </select>
+        </div>
+        <button class="reset-filter" id="resetFilters" type="button" title="Effacer les filtres" aria-label="Effacer les filtres">×</button>
+      </div>
+
+      <section class="view active" id="registerView" role="tabpanel" aria-labelledby="registerTab">
+        <div class="table-meta">
+          <span id="resultCount">0 risque</span>
+          <button class="text-button" id="restoreDefaults" type="button">Restaurer les risques initiaux</button>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risque</th>
+                <th>Catégorie</th>
+                <th>Risque brut</th>
+                <th>Mesures d’atténuation</th>
+                <th>Risque net</th>
+                <th>Responsable</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="riskRows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="registerEmpty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <strong>Aucun risque ne correspond aux filtres</strong>
+          <span>Modifiez les critères ou ajoutez un nouveau risque.</span>
+        </div>
+      </section>
+
+      <section class="view" id="matrixView" role="tabpanel" aria-labelledby="matrixTab">
+        <div class="matrix-panel">
+          <div class="matrix-toolbar">
+            <div>
+              <h3 id="matrixTitle">Positionnement du risque brut</h3>
+              <p>Cliquez sur un risque dans la matrice pour le modifier.</p>
+            </div>
+            <div class="score-toggle" role="group" aria-label="Type de risque affiché">
+              <button class="active" type="button" data-matrix-mode="gross" aria-pressed="true">Risque brut</button>
+              <button type="button" data-matrix-mode="net" aria-pressed="false">Risque net</button>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <div class="matrix-layout">
+              <div class="axis-title-y">Impact</div>
+              <div class="impact-labels" aria-hidden="true">
+                <span>5<br />Critique</span>
+                <span>4<br />Majeur</span>
+                <span>3<br />Significatif</span>
+                <span>2<br />Mineur</span>
+                <span>1<br />Faible</span>
+              </div>
+              <div class="matrix-grid" id="matrixGrid"></div>
+              <div class="probability-labels" aria-hidden="true">
+                <span>1<br />Rare</span>
+                <span>2<br />Peu probable</span>
+                <span>3<br />Possible</span>
+                <span>4<br />Probable</span>
+                <span>5<br />Quasi certain</span>
+              </div>
+              <div class="axis-title-x">Probabilité</div>
+            </div>
+          </div>
+          <div class="matrix-legend" aria-label="Légende de criticité">
+            <span class="legend-item"><i class="legend-swatch level-low"></i>Faible · 1–4</span>
+            <span class="legend-item"><i class="legend-swatch level-moderate"></i>Modéré · 5–9</span>
+            <span class="legend-item"><i class="legend-swatch level-high"></i>Élevé · 10–16</span>
+            <span class="legend-item"><i class="legend-swatch level-critical"></i>Critique · 17–25</span>
+          </div>
+          <div class="empty-state" id="matrixEmpty">
+            <strong>Aucun risque à positionner</strong>
+            <span>Les filtres actifs ne retournent aucun résultat.</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="riskDialog" aria-labelledby="dialogTitle">
+    <form id="riskForm">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialogTitle">Ajouter un risque</h3>
+          <p>Décrivez l’exposition avant et après les contrôles prévus.</p>
+        </div>
+        <button class="close-dialog" id="closeDialog" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div class="dialog-body">
+        <input id="riskId" type="hidden" />
+        <div class="form-grid">
+          <div class="field full">
+            <label for="riskName">Intitulé du risque *</label>
+            <input id="riskName" maxlength="120" required placeholder="Ex. Retard maritime et congestion portuaire" />
+          </div>
+          <div class="field">
+            <label for="riskCategory">Catégorie *</label>
+            <select id="riskCategory" required>
+              <option value="">Sélectionner</option>
+              <option>Transport</option>
+              <option>Douane et conformité</option>
+              <option>Marchandise</option>
+              <option>Financier</option>
+              <option>Contractuel</option>
+              <option>Opérationnel</option>
+              <option>Externe</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="riskOwner">Responsable *</label>
+            <input id="riskOwner" maxlength="80" required placeholder="Fonction ou personne" />
+          </div>
+          <div class="field full">
+            <label for="riskDescription">Description</label>
+            <textarea id="riskDescription" maxlength="500" placeholder="Cause, événement et conséquence potentielle…"></textarea>
+          </div>
+
+          <section class="score-section" aria-labelledby="grossHeading">
+            <h4 id="grossHeading">Évaluation brute · avant atténuation</h4>
+            <div class="field">
+              <label for="grossProbability">Probabilité *</label>
+              <select id="grossProbability" required>
+                <option value="1">1 — Rare</option>
+                <option value="2">2 — Peu probable</option>
+                <option value="3" selected>3 — Possible</option>
+                <option value="4">4 — Probable</option>
+                <option value="5">5 — Quasi certain</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="grossImpact">Impact *</label>
+              <select id="grossImpact" required>
+                <option value="1">1 — Faible</option>
+                <option value="2">2 — Mineur</option>
+                <option value="3" selected>3 — Significatif</option>
+                <option value="4">4 — Majeur</option>
+                <option value="5">5 — Critique</option>
+              </select>
+            </div>
+            <div class="score-preview">
+              <label>Score brut</label>
+              <strong><span id="grossScore">9</span><span class="pill level-moderate" id="grossLevel">Modéré</span></strong>
+            </div>
+          </section>
+
+          <div class="field full">
+            <label for="riskMitigation">Mesures d’atténuation *</label>
+            <textarea id="riskMitigation" maxlength="900" required placeholder="Contrôles préventifs, transfert, assurance, plan de contingence…"></textarea>
+          </div>
+
+          <section class="score-section" aria-labelledby="netHeading">
+            <h4 id="netHeading">Évaluation nette · après atténuation</h4>
+            <div class="field">
+              <label for="netProbability">Probabilité résiduelle *</label>
+              <select id="netProbability" required>
+                <option value="1">1 — Rare</option>
+                <option value="2" selected>2 — Peu probable</option>
+                <option value="3">3 — Possible</option>
+                <option value="4">4 — Probable</option>
+                <option value="5">5 — Quasi certain</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="netImpact">Impact résiduel *</label>
+              <select id="netImpact" required>
+                <option value="1">1 — Faible</option>
+                <option value="2">2 — Mineur</option>
+                <option value="3" selected>3 — Significatif</option>
+                <option value="4">4 — Majeur</option>
+                <option value="5">5 — Critique</option>
+              </select>
+            </div>
+            <div class="score-preview">
+              <label>Score net</label>
+              <strong><span id="netScore">6</span><span class="pill level-moderate" id="netLevel">Modéré</span></strong>
+            </div>
+          </section>
+
+          <div class="field">
+            <label for="riskStatus">Statut *</label>
+            <select id="riskStatus" required>
+              <option>À traiter</option>
+              <option selected>En cours</option>
+              <option>Maîtrisé</option>
+              <option>Accepté</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancelDialog" type="button">Annuler</button>
+        <button class="button primary" type="submit">Enregistrer le risque</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "montreal-lyon-risk-register-v1";
+
+    const defaultRisks = [
+      {
+        id: "risk-maritime-delay",
+        name: "Retard maritime et congestion portuaire",
+        category: "Transport",
+        description: "Congestion, escale retardée ou manque de capacité pouvant décaler la livraison DAP à Lyon.",
+        grossProbability: 4,
+        grossImpact: 4,
+        mitigation: "Réserver tôt, choisir un service avec escales limitées, prévoir une marge au calendrier, suivre le conteneur et conserver une solution de routage de rechange.",
+        netProbability: 3,
+        netImpact: 3,
+        owner: "Responsable logistique",
+        status: "En cours"
+      },
+      {
+        id: "risk-customs",
+        name: "Blocage douanier ou documentaire",
+        category: "Douane et conformité",
+        description: "Erreur de classement SH, preuve d’origine incomplète ou documents incohérents à l’entrée en France.",
+        grossProbability: 3,
+        grossImpact: 5,
+        mitigation: "Valider le code SH 8712.00 et l’origine avec un courtier, contrôler facture, liste de colisage et connaissement, puis confirmer l’EORI et le rôle d’importateur du client sous DAP.",
+        netProbability: 2,
+        netImpact: 3,
+        owner: "Responsable conformité",
+        status: "En cours"
+      },
+      {
+        id: "risk-damage",
+        name: "Endommagement des vélos pendant le transport",
+        category: "Marchandise",
+        description: "Chocs, écrasement, humidité ou arrimage insuffisant lors des manutentions et de la traversée.",
+        grossProbability: 3,
+        grossImpact: 4,
+        mitigation: "Utiliser des emballages renforcés, protections anticorrosion et dessiccants, documenter l’empotage, sceller le conteneur et souscrire une assurance cargo tous risques.",
+        netProbability: 2,
+        netImpact: 3,
+        owner: "Responsable qualité",
+        status: "Maîtrisé"
+      },
+      {
+        id: "risk-cost",
+        name: "Hausse du fret, des surcharges ou du taux de change",
+        category: "Financier",
+        description: "Variation du prix du transport, des surcharges portuaires et du taux CAD/EUR entre l’offre et l’expédition.",
+        grossProbability: 4,
+        grossImpact: 3,
+        mitigation: "Obtenir une cotation tout compris avec durée de validité, prévoir une réserve budgétaire, plafonner les surcharges négociables et sécuriser le taux de change si l’exposition le justifie.",
+        netProbability: 3,
+        netImpact: 2,
+        owner: "Responsable financier",
+        status: "En cours"
+      },
+      {
+        id: "risk-dap",
+        name: "Mauvaise répartition des responsabilités sous DAP",
+        category: "Contractuel",
+        description: "Incompréhension sur le dédouanement import, les droits et taxes ou le déchargement à destination.",
+        grossProbability: 3,
+        grossImpact: 4,
+        mitigation: "Inscrire précisément « DAP, lieu nommé à Lyon, Incoterms® 2020 », confirmer par écrit que l’acheteur assure le dédouanement import et les taxes, et fixer le protocole de livraison.",
+        netProbability: 2,
+        netImpact: 2,
+        owner: "Responsable commercial",
+        status: "Maîtrisé"
+      },
+      {
+        id: "risk-final-mile",
+        name: "Incident de post-acheminement jusqu’à Lyon",
+        category: "Opérationnel",
+        description: "Retard, accident, indisponibilité d’un créneau ou frais d’attente lors du transport routier depuis le port européen.",
+        grossProbability: 3,
+        grossImpact: 3,
+        mitigation: "Préqualifier le transporteur, confirmer le rendez-vous et les contraintes d’accès, intégrer un délai tampon, suivre le camion et définir un contact d’escalade.",
+        netProbability: 2,
+        netImpact: 2,
+        owner: "Coordinateur transport",
+        status: "À traiter"
+      }
+    ];
+
+    const state = {
+      risks: loadRisks(),
+      activeView: "register",
+      matrixMode: "gross",
+      filters: {
+        search: "",
+        status: "",
+        category: "",
+        level: ""
+      }
+    };
+
+    const elements = {
+      addRiskButton: document.getElementById("addRiskButton"),
+      dialog: document.getElementById("riskDialog"),
+      form: document.getElementById("riskForm"),
+      rows: document.getElementById("riskRows"),
+      tableWrap: document.getElementById("tableWrap"),
+      registerEmpty: document.getElementById("registerEmpty"),
+      matrixEmpty: document.getElementById("matrixEmpty"),
+      matrixGrid: document.getElementById("matrixGrid"),
+      categoryFilter: document.getElementById("categoryFilter"),
+      resultCount: document.getElementById("resultCount"),
+      toast: document.getElementById("toast")
+    };
+
+    function cloneDefaults() {
+      return defaultRisks.map((risk) => ({ ...risk }));
+    }
+
+    function loadRisks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : cloneDefaults();
+      } catch (error) {
+        return cloneDefaults();
+      }
+    }
+
+    function saveRisks(message = "Modifications sauvegardées") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.risks));
+      document.getElementById("saveState").textContent = "Sauvegardé dans ce navigateur";
+      showToast(message);
+    }
+
+    function uid() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `risk-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function score(probability, impact) {
+      return Number(probability) * Number(impact);
+    }
+
+    function levelFor(scoreValue) {
+      if (scoreValue >= 17) return { key: "critical", label: "Critique" };
+      if (scoreValue >= 10) return { key: "high", label: "Élevé" };
+      if (scoreValue >= 5) return { key: "moderate", label: "Modéré" };
+      return { key: "low", label: "Faible" };
+    }
+
+    function statusClass(status) {
+      return {
+        "À traiter": "status-open",
+        "En cours": "status-progress",
+        "Maîtrisé": "status-controlled",
+        "Accepté": "status-accepted"
+      }[status] || "status-progress";
+    }
+
+    function filteredRisks() {
+      const needle = state.filters.search.trim().toLocaleLowerCase("fr");
+      return state.risks.filter((risk) => {
+        const haystack = [risk.name, risk.description, risk.mitigation, risk.owner, risk.category]
+          .join(" ")
+          .toLocaleLowerCase("fr");
+        const netLevel = levelFor(score(risk.netProbability, risk.netImpact)).key;
+        return (
+          (!needle || haystack.includes(needle)) &&
+          (!state.filters.status || risk.status === state.filters.status) &&
+          (!state.filters.category || risk.category === state.filters.category) &&
+          (!state.filters.level || netLevel === state.filters.level)
+        );
+      });
+    }
+
+    function renderAll() {
+      renderCategoryFilter();
+      renderSummary();
+      renderRegister();
+      renderMatrix();
+    }
+
+    function renderCategoryFilter() {
+      const selected = elements.categoryFilter.value;
+      const categories = [...new Set(state.risks.map((risk) => risk.category).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "fr"));
+      elements.categoryFilter.innerHTML =
+        '<option value="">Toutes les catégories</option>' +
+        categories.map((category) => `<option>${escapeHtml(category)}</option>`).join("");
+      elements.categoryFilter.value = categories.includes(selected) ? selected : "";
+      state.filters.category = elements.categoryFilter.value;
+    }
+
+    function renderSummary() {
+      const total = state.risks.length;
+      const critical = state.risks.filter((risk) => score(risk.grossProbability, risk.grossImpact) >= 17).length;
+      const open = state.risks.filter((risk) => risk.status === "À traiter").length;
+      const reductions = state.risks.map((risk) => {
+        const gross = score(risk.grossProbability, risk.grossImpact);
+        const net = score(risk.netProbability, risk.netImpact);
+        return gross ? Math.max(0, (gross - net) / gross) : 0;
+      });
+      const averageReduction = reductions.length
+        ? Math.round((reductions.reduce((sum, value) => sum + value, 0) / reductions.length) * 100)
+        : 0;
+
+      document.getElementById("summaryTotal").textContent = total;
+      document.getElementById("summaryCritical").textContent = critical;
+      document.getElementById("summaryOpen").textContent = open;
+      document.getElementById("summaryReduction").textContent = `${averageReduction} %`;
+    }
+
+    function renderRegister() {
+      const risks = filteredRisks()
+        .slice()
+        .sort((a, b) => score(b.grossProbability, b.grossImpact) - score(a.grossProbability, a.grossImpact));
+
+      elements.resultCount.textContent = `${risks.length} risque${risks.length > 1 ? "s" : ""} affiché${risks.length > 1 ? "s" : ""}`;
+      elements.tableWrap.hidden = risks.length === 0;
+      elements.registerEmpty.classList.toggle("show", risks.length === 0);
+
+      elements.rows.innerHTML = risks.map((risk) => {
+        const grossScore = score(risk.grossProbability, risk.grossImpact);
+        const netScore = score(risk.netProbability, risk.netImpact);
+        const grossLevel = levelFor(grossScore);
+        const netLevel = levelFor(netScore);
+        return `
+          <tr>
+            <td class="risk-title">
+              <strong>${escapeHtml(risk.name)}</strong>
+              <small>${escapeHtml(risk.description || "Aucune description")}</small>
+            </td>
+            <td><span class="pill category-pill">${escapeHtml(risk.category)}</span></td>
+            <td>
+              <span class="score-badge level-${grossLevel.key}" title="${grossLevel.label}">${grossScore}</span>
+              <small class="score-detail">P${risk.grossProbability} × I${risk.grossImpact}</small>
+            </td>
+            <td><span class="mitigation" title="${escapeHtml(risk.mitigation)}">${escapeHtml(risk.mitigation)}</span></td>
+            <td>
+              <span class="score-badge level-${netLevel.key}" title="${netLevel.label}">${netScore}</span>
+              <small class="score-detail">P${risk.netProbability} × I${risk.netImpact}</small>
+            </td>
+            <td>${escapeHtml(risk.owner)}</td>
+            <td><span class="pill ${statusClass(risk.status)}">${escapeHtml(risk.status)}</span></td>
+            <td>
+              <div class="actions">
+                <button class="icon-button edit" type="button" data-action="edit" data-id="${escapeHtml(risk.id)}" title="Modifier" aria-label="Modifier ${escapeHtml(risk.name)}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-1 10.6-10.6a2 2 0 0 0-2.8-2.8L5.4 16.2 4 20Z" /><path d="m14.5 7 2.8 2.8" /></svg>
+                </button>
+                <button class="icon-button delete" type="button" data-action="delete" data-id="${escapeHtml(risk.id)}" title="Supprimer" aria-label="Supprimer ${escapeHtml(risk.name)}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderMatrix() {
+      const risks = filteredRisks();
+      const mode = state.matrixMode;
+      elements.matrixGrid.innerHTML = "";
+
+      for (let impact = 5; impact >= 1; impact -= 1) {
+        for (let probability = 1; probability <= 5; probability += 1) {
+          const cellScore = score(probability, impact);
+          const cellLevel = levelFor(cellScore);
+          const cell = document.createElement("div");
+          cell.className = `matrix-cell level-${cellLevel.key}`;
+          cell.dataset.score = cellScore;
+          cell.setAttribute("aria-label", `Probabilité ${probability}, impact ${impact}, score ${cellScore}`);
+
+          const cellRisks = risks.filter((risk) =>
+            Number(risk[`${mode}Probability`]) === probability &&
+            Number(risk[`${mode}Impact`]) === impact
+          );
+
+          cell.innerHTML = cellRisks.map((risk) => `
+            <button class="matrix-risk" type="button" data-id="${escapeHtml(risk.id)}" title="${escapeHtml(risk.name)}">
+              ${escapeHtml(risk.name)}
+            </button>
+          `).join("");
+          elements.matrixGrid.appendChild(cell);
+        }
+      }
+
+      document.getElementById("matrixTitle").textContent =
+        mode === "gross" ? "Positionnement du risque brut" : "Positionnement du risque net";
+      elements.matrixEmpty.classList.toggle("show", risks.length === 0);
+      document.querySelector(".matrix-scroll").hidden = risks.length === 0;
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      document.querySelectorAll(".view-tab").forEach((tab) => {
+        const active = tab.dataset.view === view;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll(".view").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `${view}View`);
+      });
+    }
+
+    function openDialog(risk = null) {
+      elements.form.reset();
+      document.getElementById("riskId").value = risk?.id || "";
+      document.getElementById("dialogTitle").textContent = risk ? "Modifier le risque" : "Ajouter un risque";
+
+      if (risk) {
+        document.getElementById("riskName").value = risk.name;
+        document.getElementById("riskCategory").value = risk.category;
+        document.getElementById("riskOwner").value = risk.owner;
+        document.getElementById("riskDescription").value = risk.description || "";
+        document.getElementById("grossProbability").value = risk.grossProbability;
+        document.getElementById("grossImpact").value = risk.grossImpact;
+        document.getElementById("riskMitigation").value = risk.mitigation;
+        document.getElementById("netProbability").value = risk.netProbability;
+        document.getElementById("netImpact").value = risk.netImpact;
+        document.getElementById("riskStatus").value = risk.status;
+      }
+
+      updateFormScores();
+      elements.dialog.showModal();
+      requestAnimationFrame(() => document.getElementById("riskName").focus());
+    }
+
+    function closeDialog() {
+      elements.dialog.close();
+    }
+
+    function updateFormScores() {
+      [
+        { prefix: "gross", probability: "grossProbability", impact: "grossImpact" },
+        { prefix: "net", probability: "netProbability", impact: "netImpact" }
+      ].forEach((item) => {
+        const value = score(
+          document.getElementById(item.probability).value,
+          document.getElementById(item.impact).value
+        );
+        const level = levelFor(value);
+        document.getElementById(`${item.prefix}Score`).textContent = value;
+        const levelElement = document.getElementById(`${item.prefix}Level`);
+        levelElement.textContent = level.label;
+        levelElement.className = `pill level-${level.key}`;
+      });
+    }
+
+    function formRisk() {
+      return {
+        id: document.getElementById("riskId").value || uid(),
+        name: document.getElementById("riskName").value.trim(),
+        category: document.getElementById("riskCategory").value,
+        description: document.getElementById("riskDescription").value.trim(),
+        grossProbability: Number(document.getElementById("grossProbability").value),
+        grossImpact: Number(document.getElementById("grossImpact").value),
+        mitigation: document.getElementById("riskMitigation").value.trim(),
+        netProbability: Number(document.getElementById("netProbability").value),
+        netImpact: Number(document.getElementById("netImpact").value),
+        owner: document.getElementById("riskOwner").value.trim(),
+        status: document.getElementById("riskStatus").value
+      };
+    }
+
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => elements.toast.classList.remove("show"), 2200);
+    }
+
+    elements.addRiskButton.addEventListener("click", () => openDialog());
+    document.getElementById("closeDialog").addEventListener("click", closeDialog);
+    document.getElementById("cancelDialog").addEventListener("click", closeDialog);
+
+    elements.dialog.addEventListener("click", (event) => {
+      if (event.target === elements.dialog) closeDialog();
+    });
+
+    elements.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const risk = formRisk();
+      const existingIndex = state.risks.findIndex((item) => item.id === risk.id);
+      const isEdit = existingIndex >= 0;
+
+      if (isEdit) {
+        state.risks[existingIndex] = risk;
+      } else {
+        state.risks.push(risk);
+      }
+
+      saveRisks(isEdit ? "Risque mis à jour" : "Risque ajouté");
+      closeDialog();
+      renderAll();
+    });
+
+    ["grossProbability", "grossImpact", "netProbability", "netImpact"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updateFormScores);
+    });
+
+    elements.rows.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const risk = state.risks.find((item) => item.id === button.dataset.id);
+      if (!risk) return;
+
+      if (button.dataset.action === "edit") {
+        openDialog(risk);
+        return;
+      }
+
+      if (button.dataset.action === "delete" && window.confirm(`Supprimer le risque « ${risk.name} » ?`)) {
+        state.risks = state.risks.filter((item) => item.id !== risk.id);
+        saveRisks("Risque supprimé");
+        renderAll();
+      }
+    });
+
+    elements.matrixGrid.addEventListener("click", (event) => {
+      const button = event.target.closest(".matrix-risk");
+      if (!button) return;
+      const risk = state.risks.find((item) => item.id === button.dataset.id);
+      if (risk) openDialog(risk);
+    });
+
+    document.querySelectorAll(".view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchView(tab.dataset.view));
+    });
+
+    document.querySelectorAll("[data-matrix-mode]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.matrixMode = button.dataset.matrixMode;
+        document.querySelectorAll("[data-matrix-mode]").forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        renderMatrix();
+      });
+    });
+
+    const filterBindings = [
+      ["searchFilter", "search", "input"],
+      ["statusFilter", "status", "change"],
+      ["categoryFilter", "category", "change"],
+      ["levelFilter", "level", "change"]
+    ];
+
+    filterBindings.forEach(([id, key, eventName]) => {
+      document.getElementById(id).addEventListener(eventName, (event) => {
+        state.filters[key] = event.target.value;
+        renderRegister();
+        renderMatrix();
+      });
+    });
+
+    document.getElementById("resetFilters").addEventListener("click", () => {
+      state.filters = { search: "", status: "", category: "", level: "" };
+      document.getElementById("searchFilter").value = "";
+      document.getElementById("statusFilter").value = "";
+      document.getElementById("categoryFilter").value = "";
+      document.getElementById("levelFilter").value = "";
+      renderRegister();
+      renderMatrix();
+    });
+
+    document.getElementById("restoreDefaults").addEventListener("click", () => {
+      if (!window.confirm("Restaurer les risques initiaux ? Les modifications locales seront remplacées.")) return;
+      state.risks = cloneDefaults();
+      saveRisks("Risques initiaux restaurés");
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
