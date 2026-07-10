@@ -518,6 +518,35 @@
       text-align: center;
     }
 
+    .risk-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      gap: 7px;
+      margin: -3px 0 0;
+      color: #48606f;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .risk-link:hover,
+    .risk-link:focus-visible {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .risk-link svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
     .compare h3,
     .legend h3 {
       margin: 0;
@@ -1005,6 +1034,13 @@
         </div>
       </section>
 
+      <a class="risk-link" href="risks.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 4 6v5c0 5.2 3.3 8.6 8 10 4.7-1.4 8-4.8 8-10V6l-8-3Z" />
+          <path d="M12 8v5M12 16h.01" />
+        </svg>
+        Registre des risques
+      </a>
       <p class="credit">Créé par Yanis Sadoun</p>
     </aside>
 
